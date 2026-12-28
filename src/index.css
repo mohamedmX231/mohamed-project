@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --bg-stage: #040712;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: var(--bg-stage);
+  }
+}
+
+/* Custom typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phone internal theme variables (scoped cleanly to .phone-theme-dark / .phone-theme-light) */
+.phone-theme-dark {
+  --p-bg: #050814;
+  --p-bg-elevated: #0c1224;
+  --p-card: rgba(16, 24, 46, 0.78);
+  --p-card-solid: #10182e;
+  --p-card-hover: rgba(24, 36, 68, 0.9);
+  --p-border: rgba(148, 163, 184, 0.14);
+  --p-border-strong: rgba(148, 163, 184, 0.24);
+  --p-text: #f8fafc;
+  --p-text-secondary: #cbd5e1;
+  --p-text-muted: #8b9bb8;
+  --p-nav-bg: rgba(7, 11, 24, 0.88);
+  --p-surface-subtle: rgba(255, 255, 255, 0.05);
+  --p-input-bg: rgba(255, 255, 255, 0.06);
+  --p-accent-soft: rgba(59, 130, 246, 0.16);
+  --p-violet-soft: rgba(124, 58, 237, 0.18);
+  color: var(--p-text);
+  background-color: var(--p-bg);
+}
+
+.phone-theme-light {
+  --p-bg: #f4f6fb;
+  --p-bg-elevated: #ffffff;
+  --p-card: rgba(255, 255, 255, 0.92);
+  --p-card-solid: #ffffff;
+  --p-card-hover: #f8fafc;
+  --p-border: rgba(15, 23, 42, 0.09);
+  --p-border-strong: rgba(15, 23, 42, 0.16);
+  --p-text: #0f172a;
+  --p-text-secondary: #334155;
+  --p-text-muted: #64748b;
+  --p-nav-bg: rgba(255, 255, 255, 0.9);
+  --p-surface-subtle: rgba(15, 23, 42, 0.04);
+  --p-input-bg: rgba(15, 23, 42, 0.045);
+  --p-accent-soft: rgba(37, 99, 235, 0.1);
+  --p-violet-soft: rgba(124, 58, 237, 0.1);
+  color: var(--p-text);
+  background-color: var(--p-bg);
+}
+
+/* Smooth concealed scrollbars inside the smartphone screen */
+.phone-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+.phone-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.phone-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+/* Subtle horizontal scroller without clunky scrollbars */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ambient drifting stage orbs */
+@keyframes stageDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -4%, 0) scale(1.06); }
+}
+@keyframes stageDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, 3%, 0) scale(1.08); }
+}
+.animate-stage-a {
+  animation: stageDriftA 16s ease-in-out infinite;
+}
+.animate-stage-b {
+  animation: stageDriftB 20s ease-in-out infinite;
+}
+
+/* Audio waveform bars */
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.24); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar {
+  transform-origin: center;
+  animation: waveBar 1.1s ease-in-out infinite;
+}
+
+/* Reduced motion accessibility support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-a,
+  .animate-stage-b,
+  .wave-bar {
+    animation: none !important;
+  }
+}
+
+/* 3D metallic phone bezel & realistic glass sheen */
+.phone-chassis {
+  transform-style: preserve-3d;
+  background: linear-gradient(145deg, #4b5563 0%, #1e293b 22%, #0f172a 50%, #334155 78%, #1e293b 100%);
+  box-shadow:
+    0 50px 110px -25px rgba(0, 0, 0, 0.92),
+    0 20px 60px -15px rgba(37, 99, 235, 0.24),
+    0 0 80px -20px rgba(124, 58, 237, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.16),
+    inset 1px 0 1px rgba(255, 255, 255, 0.2),
+    inset -1px 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.phone-glass-glare {
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.03) 26%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(255, 255, 255, 0.015) 75%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SignBridge",
+  "description": "AI-Based Two-Way Sign Language Translation and Personalized Learning System inside a realistic interactive 3D smartphone interface.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
